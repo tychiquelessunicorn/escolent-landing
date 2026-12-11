@@ -1,0 +1,25 @@
+name: Cloudflare domain setup
+
+# Run by hand. Each action prints what it did; nothing runs on push.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "status | add-zone | attach-domains | delete-record"
+        required: true
+        default: status
+      record_id:
+        description: "DNS record id (only for delete-record)"
+        required: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      ACTION: ${{ inputs.action }}
+      RECORD_ID: ${{ inputs.record_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y dnsutils jq >/dev/null 2>&1 || true
+      - run: bash scripts/cloudflare-domain.sh
