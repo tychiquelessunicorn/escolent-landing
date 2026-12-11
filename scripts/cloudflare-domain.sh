@@ -9,7 +9,7 @@ public_dns() {
   for t in NS SOA A AAAA MX TXT CAA; do
     echo "--- $DOMAIN $t"; dig +short "$DOMAIN" "$t" @1.1.1.1
   done
-  for h in www demo mail _dmarc autodiscover; do
+  for h in www demo mail _dmarc autodiscover google._domainkey default._domainkey; do
     echo "--- $h.$DOMAIN"; dig +short "$h.$DOMAIN" ANY @1.1.1.1; dig +short "$h.$DOMAIN" CNAME @1.1.1.1; dig +short "$h.$DOMAIN" A @1.1.1.1; dig +short "$h.$DOMAIN" TXT @1.1.1.1
   done
   echo "--- registrar (whois)"; whois "$DOMAIN" 2>/dev/null | grep -iE "registrar:|name server|status" | head -12 || true
