@@ -28,7 +28,7 @@ export function OriginsSection() {
   const [showIframe, setShowIframe] = useState(false);
   const [lmsReloadKey, setLmsReloadKey] = useState(0);
 
-  const lmsUrl = "https://demo.escolent.com?embed=1";
+  const lmsUrl = "https://escolent-student-demo.escolent.workers.dev?embed=1";
 
   return (
     <section
@@ -195,7 +195,7 @@ export function OriginsSection() {
               <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
                 <span className="text-[11px] text-[var(--text-muted)]">Cross-school coverage tracking</span>
                 <a
-                  href="https://demo.escolent.com/pedlead/briefing?embed=1"
+                  href="https://escolent-student-demo.escolent.workers.dev/pedlead/briefing?embed=1"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[11px] font-semibold text-[var(--brand-text)] hover:text-[var(--brand-highlight)] inline-flex items-center gap-1 transition-colors"
@@ -303,7 +303,7 @@ export function OriginsSection() {
               </span>
             </div>
             <motion.a
-              href="https://demo.escolent.com?embed=1"
+              href="https://escolent-student-demo.escolent.workers.dev?embed=1"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.03 }}

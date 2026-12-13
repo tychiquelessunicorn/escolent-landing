@@ -83,7 +83,7 @@ export default function Home() {
             className="mt-10 flex flex-col sm:flex-row items-center gap-4"
           >
             <motion.a
-              href="https://demo.escolent.com?embed=1"
+              href="https://escolent-student-demo.escolent.workers.dev?embed=1"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.04, boxShadow: "0 10px 28px -4px rgba(30, 107, 255, 0.45)" }}

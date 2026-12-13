@@ -53,8 +53,8 @@ export function MisconceptionSection() {
     }
   });
 
-  const overviewUrl = "https://demo.escolent.com/teacher/overview?embed=1";
-  const spacesUrl = "https://demo.escolent.com/teacher/spaces?embed=1";
+  const overviewUrl = "https://escolent-student-demo.escolent.workers.dev/teacher/overview?embed=1";
+  const spacesUrl = "https://escolent-student-demo.escolent.workers.dev/teacher/spaces?embed=1";
 
   return (
     <section

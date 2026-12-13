@@ -148,7 +148,7 @@ export function PedagogySection() {
 
   const currentStep = ladderSteps[activeLadderStep];
   const currentExp = explanationModes[activeExplanation];
-  const learnUrl = "https://demo.escolent.com/student/today?embed=1";
+  const learnUrl = "https://escolent-student-demo.escolent.workers.dev/student/today?embed=1";
 
   return (
     <section
@@ -319,7 +319,7 @@ export function PedagogySection() {
                       Traditional apps mark a red cross. Escolent steps down the support ladder.
                     </span>
                     <a
-                      href="https://demo.escolent.com/student/practice?embed=1&problemDemo=wrong_answer_scaffold"
+                      href="https://escolent-student-demo.escolent.workers.dev/student/practice?embed=1&problemDemo=wrong_answer_scaffold"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[var(--brand-text)] hover:text-[var(--brand-highlight)] font-semibold inline-flex items-center gap-1 shrink-0 ml-auto sm:ml-0"
@@ -485,7 +485,7 @@ export function PedagogySection() {
                       Course Maps link directly to standard school curricula.
                     </span>
                     <a
-                      href="https://demo.escolent.com/student/today?embed=1"
+                      href="https://escolent-student-demo.escolent.workers.dev/student/today?embed=1"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[var(--brand-text)] hover:text-[var(--brand-highlight)] font-semibold inline-flex items-center gap-1 shrink-0 ml-2"

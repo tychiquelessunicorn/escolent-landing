@@ -85,7 +85,7 @@ export function ConversionSection() {
             </p>
           </div>
           <motion.a
-            href="https://demo.escolent.com?embed=1"
+            href="https://escolent-student-demo.escolent.workers.dev?embed=1"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.03 }}
@@ -110,7 +110,7 @@ export function ConversionSection() {
 
           <div className="flex flex-col items-center">
             <motion.a
-              href="https://demo.escolent.com?embed=1"
+              href="https://escolent-student-demo.escolent.workers.dev?embed=1"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.04, boxShadow: "0 12px 32px -4px rgba(30, 107, 255, 0.45)" }}
@@ -122,13 +122,13 @@ export function ConversionSection() {
             </motion.a>
 
             <p className="mt-4 text-xs font-medium text-[var(--text-muted)]">
-              Instant access at <span className="text-[var(--text-primary)] font-semibold">demo.escolent.com</span> · No credentials required
+              Instant access to the <span className="text-[var(--text-primary)] font-semibold">live demo</span> · No credentials required
             </p>
 
             {/* Direct Shell Jump Grid */}
             <div className="mt-8 pt-6 border-t border-[var(--border-subtle)] w-full grid grid-cols-1 sm:grid-cols-3 gap-3">
               <motion.a
-                href="https://demo.escolent.com/student/today?embed=1"
+                href="https://escolent-student-demo.escolent.workers.dev/student/today?embed=1"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ y: -2, borderColor: "var(--brand-border)" }}
@@ -142,7 +142,7 @@ export function ConversionSection() {
               </motion.a>
 
               <motion.a
-                href="https://demo.escolent.com/teacher/escalations?embed=1"
+                href="https://escolent-student-demo.escolent.workers.dev/teacher/escalations?embed=1"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ y: -2, borderColor: "var(--brand-border)" }}
@@ -156,7 +156,7 @@ export function ConversionSection() {
               </motion.a>
 
               <motion.a
-                href="https://demo.escolent.com/admin/briefing?embed=1"
+                href="https://escolent-student-demo.escolent.workers.dev/admin/briefing?embed=1"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ y: -2, borderColor: "var(--brand-border)" }}

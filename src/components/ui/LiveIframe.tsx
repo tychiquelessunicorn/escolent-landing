@@ -42,7 +42,7 @@ export function LiveIframe({
           <LogoLoader
             size="sm"
             title="Loading Live Escolent Sandbox"
-            description="Connecting directly to real production instance at demo.escolent.com..."
+            description="Connecting directly to the live Escolent demo..."
           />
         </div>
       )}

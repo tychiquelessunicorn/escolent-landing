@@ -35,7 +35,7 @@ export function Footer() {
           <div className="flex flex-col gap-2">
             <span className="text-[var(--text-primary)] font-semibold text-xs">Live Sandbox Shells</span>
             <a
-              href="https://demo.escolent.com/student/today?embed=1"
+              href="https://escolent-student-demo.escolent.workers.dev/student/today?embed=1"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[var(--brand-text)] transition-colors flex items-center gap-1"
@@ -44,7 +44,7 @@ export function Footer() {
               <ArrowUpRight className="w-3 h-3 text-[var(--text-muted)]" />
             </a>
             <a
-              href="https://demo.escolent.com/teacher/escalations?embed=1"
+              href="https://escolent-student-demo.escolent.workers.dev/teacher/escalations?embed=1"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[var(--brand-text)] transition-colors flex items-center gap-1"
@@ -53,7 +53,7 @@ export function Footer() {
               <ArrowUpRight className="w-3 h-3 text-[var(--text-muted)]" />
             </a>
             <a
-              href="https://demo.escolent.com/pedlead/briefing?embed=1"
+              href="https://escolent-student-demo.escolent.workers.dev/pedlead/briefing?embed=1"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[var(--brand-text)] transition-colors flex items-center gap-1"
@@ -62,7 +62,7 @@ export function Footer() {
               <ArrowUpRight className="w-3 h-3 text-[var(--text-muted)]" />
             </a>
             <a
-              href="https://demo.escolent.com/admin/briefing?embed=1"
+              href="https://escolent-student-demo.escolent.workers.dev/admin/briefing?embed=1"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[var(--brand-text)] transition-colors flex items-center gap-1"

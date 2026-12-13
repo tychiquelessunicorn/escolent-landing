@@ -57,8 +57,8 @@ export function BranchingPathSection() {
   const branchSpread = useTransform(scrollYProgress, [0.02, 0.18], [0.96, 1]);
   const originOpacity = useTransform(scrollYProgress, [0.01, 0.12], [0, 1]);
 
-  const scaffoldUrl = "https://demo.escolent.com/student/practice?embed=1&problemDemo=wrong_answer_scaffold";
-  const masteryUrl = "https://demo.escolent.com/student/practice?embed=1&skill=variables_both_sides";
+  const scaffoldUrl = "https://escolent-student-demo.escolent.workers.dev/student/practice?embed=1&problemDemo=wrong_answer_scaffold";
+  const masteryUrl = "https://escolent-student-demo.escolent.workers.dev/student/practice?embed=1&skill=variables_both_sides";
 
   const showScaffold = activeTab === "scaffold" || (activeTab === "both" && (typeof window === "undefined" || mobileActiveSide === "scaffold"));
   const showMastery = activeTab === "mastery" || (activeTab === "both" && (typeof window === "undefined" || mobileActiveSide === "mastery"));

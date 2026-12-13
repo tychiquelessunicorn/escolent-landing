@@ -254,7 +254,7 @@ export function ConversationalCommandSection() {
                 <span className="text-[var(--text-muted)]">{activeExample.keyPrinciple.description}</span>
               </div>
               <a
-                href="https://demo.escolent.com/teacher/spaces?embed=1"
+                href="https://escolent-student-demo.escolent.workers.dev/teacher/spaces?embed=1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[var(--brand-text)] hover:text-[var(--brand-highlight)] font-semibold inline-flex items-center gap-1 shrink-0 ml-auto sm:ml-0 text-[10px] sm:text-[11px]"

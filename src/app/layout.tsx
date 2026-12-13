@@ -144,7 +144,7 @@ export default function RootLayout({
     logo: "https://escolent.com/logo-icon.png",
     description:
       "Escolent builds adaptive learning architecture, real-time cognitive diagnostics, and affective safety nets for modern schools.",
-    sameAs: ["https://demo.escolent.com"],
+    sameAs: ["https://escolent-student-demo.escolent.workers.dev"],
   };
 
   const softwareSchema = {

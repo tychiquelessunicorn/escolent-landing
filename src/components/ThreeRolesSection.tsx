@@ -50,7 +50,7 @@ const steps: RoleStep[] = [
       "When a student clicks 'I need help' or enters concerning language in free-form input, the system logs a confidential request and displays an immediate, reassuring message on her screen.",
     timingTruth: "Instant reassurance on the student device; logged securely to backend.",
     privacyBoundary: "100% private between the student and her assigned teacher. No peer visibility.",
-    iframeUrl: "https://demo.escolent.com/student/today?embed=1",
+    iframeUrl: "https://escolent-student-demo.escolent.workers.dev/student/today?embed=1",
   },
   {
     id: "teacher",
@@ -61,7 +61,7 @@ const steps: RoleStep[] = [
       "Surfaces exactly what needs attention today — not a dense dashboard to dig through, but a focused triage queue. Teachers spend less time manually checking homework and more time giving direct 1-on-1 support to students who need it.",
     timingTruth: "Queue polls the server every 15–20 seconds to balance freshness with network efficiency.",
     privacyBoundary: "Visible only to verified educators responsible for that classroom.",
-    iframeUrl: "https://demo.escolent.com/teacher/escalations?embed=1",
+    iframeUrl: "https://escolent-student-demo.escolent.workers.dev/teacher/escalations?embed=1",
   },
   {
     id: "admin",
@@ -72,7 +72,7 @@ const steps: RoleStep[] = [
       "School leadership sees high-level aggregate indicators: total active escalations and response times (e.g. unresolved items past 30 minutes) to ensure no child slips through the cracks.",
     timingTruth: "Aggregated oversight compiled for daily briefings; strict data policies enforced.",
     privacyBoundary: "Zero access to private student notes — leadership sees counts, not personal transcripts.",
-    iframeUrl: "https://demo.escolent.com/admin/briefing?embed=1",
+    iframeUrl: "https://escolent-student-demo.escolent.workers.dev/admin/briefing?embed=1",
   },
 ];
 

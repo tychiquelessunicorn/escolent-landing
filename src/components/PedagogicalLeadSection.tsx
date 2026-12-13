@@ -45,7 +45,7 @@ const leadTabs: LeadTab[] = [
     title: "Daily Curriculum & Quality Briefing",
     description:
       "Synthesizes cross-school curriculum alerts: flags units with thin diagnostic coverage, triages pending teacher content reviews, and highlights misconception patterns appearing across multiple campuses at once.",
-    iframeUrl: "https://demo.escolent.com/pedlead/briefing?embed=1",
+    iframeUrl: "https://escolent-student-demo.escolent.workers.dev/pedlead/briefing?embed=1",
     icon: Compass,
     keyFeature: "Cross-tenant pattern detection",
     tagline: "Prioritizes where academic oversight is needed each morning",
@@ -57,7 +57,7 @@ const leadTabs: LeadTab[] = [
     title: "Cross-Tenant Curriculum Coverage & Prioritization",
     description:
       "Provides academic directors with a global view of syllabus completeness and diagnostic misconception depth. Automatically identifies rich vs. thin skill coverage to direct instructional authoring effort.",
-    iframeUrl: "https://demo.escolent.com/pedlead/coverage?embed=1",
+    iframeUrl: "https://escolent-student-demo.escolent.workers.dev/pedlead/coverage?embed=1",
     icon: BarChart3,
     keyFeature: "Rich, thin, and gap analysis",
     tagline: "Ensures no learning objective lacks diagnostic depth",
@@ -69,7 +69,7 @@ const leadTabs: LeadTab[] = [
     title: "Canvas LMS Content & Diagram Vision OCR",
     description:
       "Ingests course materials directly from connected Canvas LMS modules. Built-in vision OCR reads textbook illustrations, trophic pyramids, and geometry charts, converting them into structured skill nodes with zero manual data entry.",
-    iframeUrl: "https://demo.escolent.com/pedlead/lms?embed=1",
+    iframeUrl: "https://escolent-student-demo.escolent.workers.dev/pedlead/lms?embed=1",
     icon: FileSearch,
     keyFeature: "Multi-tier diagram OCR extraction",
     tagline: "Translates school textbook illustrations into live evaluations",
@@ -81,7 +81,7 @@ const leadTabs: LeadTab[] = [
     title: "4-Level Rubrics & Misconception Taxonomies",
     description:
       "Dedicated workspace for curriculum specialists to author 4-level diagnostic rubrics, attach common student failure modes with sample answers, and split or merge interconnected skill nodes across curriculum standards.",
-    iframeUrl: "https://demo.escolent.com/pedlead/authoring?embed=1",
+    iframeUrl: "https://escolent-student-demo.escolent.workers.dev/pedlead/authoring?embed=1",
     icon: Network,
     keyFeature: "Split, merge & rubric authoring",
     tagline: "Full pedagogical precision without writing code",

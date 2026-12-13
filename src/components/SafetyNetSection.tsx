@@ -250,7 +250,7 @@ export function SafetyNetSection() {
                   <span className="truncate">Zero automated therapy. 100% human teacher triage.</span>
                 </div>
                 <motion.a
-                  href="https://demo.escolent.com/teacher/escalations?embed=1"
+                  href="https://escolent-student-demo.escolent.workers.dev/teacher/escalations?embed=1"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.03 }}

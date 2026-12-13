@@ -76,7 +76,7 @@ export function Navbar() {
         {/* Live CTA Button & Mobile Trigger */}
         <div className="flex items-center gap-3">
           <motion.a
-            href="https://demo.escolent.com?embed=1"
+            href="https://escolent-student-demo.escolent.workers.dev?embed=1"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05, boxShadow: "0 6px 20px -2px rgba(30, 107, 255, 0.4)" }}
@@ -119,7 +119,7 @@ export function Navbar() {
             ))}
             <div className="pt-2 border-t border-[var(--border-subtle)]">
               <a
-                href="https://demo.escolent.com?embed=1"
+                href="https://escolent-student-demo.escolent.workers.dev?embed=1"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
