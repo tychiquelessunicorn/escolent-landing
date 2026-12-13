@@ -63,6 +63,18 @@ case "$ACTION" in
       cf -X PUT "$API/accounts/$ACCOUNT_ID/workers/domains" --data "{\"hostname\":\"$host\",\"service\":\"$svc\",\"zone_id\":\"$z\",\"environment\":\"production\"}" | jq '{success, errors}'
     done
     show_workers ;;
+  workers-subdomain)
+    # A workers.dev subdomain is free and needed before the first Worker deploy.
+    cur=$(cf "$API/accounts/$ACCOUNT_ID/workers/subdomain" | jq -r '.result.subdomain // empty')
+    if [ -n "$cur" ]; then echo "Already registered: $cur.workers.dev"; else
+      for name in ${SUBDOMAIN:-escolent escolent-app escolent-site}; do
+        echo "--- trying $name"
+        out=$(cf -X PUT "$API/accounts/$ACCOUNT_ID/workers/subdomain" --data "{\"subdomain\":\"$name\"}")
+        echo "$out" | jq '{success, errors}'
+        [ "$(echo "$out" | jq -r .success)" = true ] && break
+      done
+    fi
+    show_workers ;;
   delete-record)
     z=$(zone_id)
     [ -n "$RECORD_ID" ] || { echo "record_id is required"; exit 1; }
