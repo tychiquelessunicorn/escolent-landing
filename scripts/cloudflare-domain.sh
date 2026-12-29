@@ -75,6 +75,36 @@ case "$ACTION" in
       done
     fi
     show_workers ;;
+  private-email)
+    # Move mail from Google Workspace to Namecheap Private Email.
+    # Values from Namecheap's "records for domains with third-party DNS" help page.
+    z=$(zone_id)
+    recs() { cf "$API/zones/$z/dns_records?per_page=100"; }
+    echo "## Removing Google mail records"
+    for id in $(recs | jq -r '.result[] | select((.type=="MX" and (.content|ascii_downcase|test("google"))) or (.type=="TXT" and .name=="google._domainkey.escolent.com")) | .id'); do
+      cf "$API/zones/$z/dns_records/$id" | jq -r '.result | [.type, .name, .content[0:60]] | @tsv'
+      cf -X DELETE "$API/zones/$z/dns_records/$id" | jq -c '{success, errors}'
+    done
+    add() { # type name content [priority]
+      if recs | jq -e --arg t "$1" --arg n "$2" --arg c "$3" '.result[] | select(.type==$t and .name==$n and (.content|gsub("\"";""))==$c)' >/dev/null; then
+        echo "exists: $1 $2 $3"; return; fi
+      local body
+      body=$(jq -nc --arg t "$1" --arg n "$2" --arg c "$3" --arg p "${4:-}" '{type:$t,name:$n,content:$c,ttl:1,proxied:false} + (if $p=="" then {} else {priority:($p|tonumber)} end)')
+      echo "add: $1 $2 $3"; cf -X POST "$API/zones/$z/dns_records" --data "$body" | jq -c '{success, errors}'
+    }
+    echo "## Adding Namecheap Private Email records"
+    add MX escolent.com mx1.privateemail.com 10
+    add MX escolent.com mx2.privateemail.com 10
+    add TXT escolent.com "v=spf1 include:spf.privateemail.com ~all"
+    add CNAME autodiscover.escolent.com privateemail.com
+    add CNAME autoconfig.escolent.com privateemail.com
+    sleep 20
+    show_zone
+    echo "## Public answers"
+    for r in 1.1.1.1 8.8.8.8; do
+      echo "$r MX: $(dig +short escolent.com MX @$r | tr '\n' ' ')"
+      echo "$r TXT: $(dig +short escolent.com TXT @$r | tr '\n' ' ')"
+    done ;;
   dns-check)
     # Compare answers from several public resolvers.
     for r in 1.1.1.1 8.8.8.8 9.9.9.9 208.67.222.222; do

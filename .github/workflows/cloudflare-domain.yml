@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "status | add-zone | attach-domains | delete-record | workers-subdomain | activate | dns-check"
+        description: "status | add-zone | attach-domains | delete-record | workers-subdomain | activate | dns-check | private-email"
         required: true
         default: status
       record_id:
