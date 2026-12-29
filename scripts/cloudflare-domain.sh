@@ -75,6 +75,16 @@ case "$ACTION" in
       done
     fi
     show_workers ;;
+  activate)
+    # Ask Cloudflare to re-check the nameservers now instead of waiting.
+    z=$(zone_id)
+    cf -X PUT "$API/zones/$z/activation_check" | jq '{success, errors}'
+    sleep 30
+    show_zone
+    echo "## Live checks"
+    for h in escolent.com www.escolent.com demo.escolent.com; do
+      echo "--- $h"; dig +short "$h" A @1.1.1.1; curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" "https://$h/" || true
+    done ;;
   delete-record)
     z=$(zone_id)
     [ -n "$RECORD_ID" ] || { echo "record_id is required"; exit 1; }
