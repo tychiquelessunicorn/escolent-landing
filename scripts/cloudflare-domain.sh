@@ -75,6 +75,18 @@ case "$ACTION" in
       done
     fi
     show_workers ;;
+  dns-check)
+    # Compare answers from several public resolvers.
+    for r in 1.1.1.1 8.8.8.8 9.9.9.9 208.67.222.222; do
+      for h in escolent.com www.escolent.com demo.escolent.com; do
+        echo "$r $h A=[$(dig +short "$h" A @$r | tr '\n' ' ')] AAAA=[$(dig +short "$h" AAAA @$r | tr '\n' ' ')]"
+      done
+    done
+    for h in escolent.com www.escolent.com; do dig "$h" A @colette.ns.cloudflare.com +noall +answer +authority; done
+    for h in escolent.com www.escolent.com demo.escolent.com; do
+      echo "--- $h"; curl -sS -o /dev/null -w "%{http_code}\n" "https://$h/" || true
+    done
+    show_workers ;;
   activate)
     # Ask Cloudflare to re-check the nameservers now instead of waiting.
     z=$(zone_id)
