@@ -105,6 +105,14 @@ case "$ACTION" in
       echo "$r MX: $(dig +short escolent.com MX @$r | tr '\n' ' ')"
       echo "$r TXT: $(dig +short escolent.com TXT @$r | tr '\n' ' ')"
     done ;;
+  add-txt)
+    # Add one TXT record (DNS only). Inputs: record_name, record_value.
+    z=$(zone_id)
+    [ -n "${RECORD_NAME:-}" ] && [ -n "${RECORD_VALUE:-}" ] || { echo "record_name and record_value are required"; exit 1; }
+    body=$(jq -nc --arg n "$RECORD_NAME" --arg c "$RECORD_VALUE" '{type:"TXT",name:$n,content:$c,ttl:1,proxied:false}')
+    cf -X POST "$API/zones/$z/dns_records" --data "$body" | jq -c '{success, errors}'
+    sleep 15
+    for r in 1.1.1.1 8.8.8.8; do echo "$r: $(dig +short "$RECORD_NAME" TXT @$r | tr -d '" \n')"; done ;;
   dns-check)
     # Compare answers from several public resolvers.
     for r in 1.1.1.1 8.8.8.8 9.9.9.9 208.67.222.222; do

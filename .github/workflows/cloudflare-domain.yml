@@ -5,11 +5,17 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "status | add-zone | attach-domains | delete-record | workers-subdomain | activate | dns-check | private-email"
+        description: "status | add-zone | attach-domains | delete-record | workers-subdomain | activate | dns-check | private-email | add-txt"
         required: true
         default: status
       record_id:
         description: "DNS record id (only for delete-record)"
+        required: false
+      record_name:
+        description: "Full DNS name (only for add-txt)"
+        required: false
+      record_value:
+        description: "TXT value (only for add-txt)"
         required: false
       subdomain:
         description: "workers.dev subdomain name (only for workers-subdomain)"
@@ -23,6 +29,8 @@ jobs:
       ACTION: ${{ inputs.action }}
       SUBDOMAIN: ${{ inputs.subdomain }}
       RECORD_ID: ${{ inputs.record_id }}
+      RECORD_NAME: ${{ inputs.record_name }}
+      RECORD_VALUE: ${{ inputs.record_value }}
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y dnsutils jq >/dev/null 2>&1 || true
